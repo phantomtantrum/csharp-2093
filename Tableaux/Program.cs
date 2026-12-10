@@ -3,9 +3,17 @@
     static void Main(string[] args)
     {
         AfficherTitre();
+        bool isPlus = true;
+        int days;
         
-        Console.Write("Give me a couple of days: ");
-        int days = Convert.ToInt32(Console.ReadLine());
+        do
+        {
+            Console.Write("Give me a couple of days(int): ");
+            isPlus = int.TryParse(Console.ReadLine(), out days);
+            
+            
+        } while (!isPlus || days <= 0);
+        
         
         double[] matrix = new double[days];
         
@@ -26,33 +34,40 @@
         for (int x = 0; x < matrix.Length; x++)
         {
             Console.Write($"Number {x + 1}: ");
-            matrix[x] = Convert.ToInt32(Console.ReadLine());
+            matrix[x] = Convert.ToDouble(Console.ReadLine());
         }
     }
 
     static void PrintMatrix(double[] matrix)
     {
-        foreach (int item in matrix)
+        for (int i = 0; i < matrix.Length; i++)
         {
-            Console.WriteLine($"{item} ");
+            Console.WriteLine($"{matrix[i]} °C");
         }
     }
 
     static double Moyenne(double[] matrix)
     {
-        return matrix.Average();
+        double sum = 0;
+
+        for (int i = 0; i < matrix.Length; i++)
+        {
+            sum += matrix[i];
+        }
+        return sum / matrix.Length;
     }
     
     static double CompareMatrix(double[] matrix)
     {
-        if (matrix.Sum() == 0)
+        if (matrix.Length < 2)
         {
             Console.WriteLine("Le calcul est impossible.");
             return 0;
         }
         
         double maximum = Math.Abs(matrix[0] - matrix[1]);
-
+        int index = 0;
+        
         for (int q = 1; q < matrix.Length - 1; q++)
         {
             double ecart = Math.Abs(matrix[q] - matrix[q + 1]);
@@ -60,9 +75,11 @@
             if (ecart > maximum)
             {
                 maximum = ecart;
+                index = q;
             }
         }
-
+        Console.WriteLine($"Écart maximal : {maximum} °C");
+        Console.WriteLine($"Entre les jours {index + 1} et {index + 2}");
         return maximum;
     }
 
@@ -72,27 +89,28 @@
         int win = 0;
         int max = 0;
         int from = 0;
-        int to = 0;
         
         for (int i = 0; i < matrix.Length; i++)
         {
             if (matrix[i] > moyenne)
             {
                 win++;
+                if (win > max)
+                {
+                    max = win;
+                    from = i - win + 1;
+                }
             }
             else
             {
-                max = win;
-                from = i - 1;
-                to = i;
                 win = 0;
+
             }
-            
-            
         }
-        Console.WriteLine("Température moyenne : " + moyenne);
-        Console.WriteLine("Plus longue succession :" + max + " jours");
-        Console.WriteLine($"Du jour {from} au jour {to}");
+        int finMax = from + max - 1;
+
+        Console.WriteLine($"Plus longue succession : {max} jours");
+        Console.WriteLine($"Du jour {from + 1} au jour {finMax + 1}");
     }
 
     static void SortArray(double[] matrix)
