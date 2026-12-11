@@ -7,6 +7,7 @@ class Program
         Console.WriteLine("=== C# ===");
         Console.WriteLine("1 — Аналіз температур");
         Console.WriteLine("2 — Арена");
+        Console.WriteLine("3 — Інвентар");
         Console.Write("Обери: ");
 
         string? choice = Console.ReadLine();
@@ -18,6 +19,9 @@ class Program
                 break;
             case "2":
                 ArenaGame.Run();
+                break;
+            case "3":
+                InventoryDemo.Run();
                 break;
             default:
                 Console.WriteLine("Невідомий вибір");
